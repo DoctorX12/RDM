@@ -1,0 +1,64 @@
+{
+    "manifest_version": 3,
+    "default_locale": "en",
+    "name": "Rez Download Manager",
+    "version": "1.0.1",
+    "description": "__MSG_description__",
+    "homepage_url": "https://misterdownloadmanager.com/",
+    "minimum_chrome_version": "116",
+    "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmJzcyHUoMHF2nkjK0lHTJf9iwRXd4YhCYxIyeyNeieOqa4eWgl9+1u/9q3sk3DSMbsivN+UVWQV90+wFMcVnDWiaQlKpJuAO2wOz4xPqOyqvKZkdVJ37f0Z6Cuk5o+LnmJNY91I6AT/Rclsbsa+EpPUatz1+HZ1XN16hUnS5x0sOz+2uua/XEKxQ9K1/7ViXSThlCZ6IOCvXH77EyVUJX246xCglfBxBMJvQSCYw4i5flWlNHft56bXiTaufeMsgOjWnIoVTLxwRM2rqxDrNRDOZDnyBKkcTx7UIAODekXAko2TQQ/jlYCgpGLth0M5BO2XZWTK/tz7bxusp9500kwIDAQAB",
+    "permissions": [
+        "downloads",
+        "contextMenus",
+        "nativeMessaging",
+        "cookies",
+        "storage",
+        "webRequest",
+        "scripting",
+        "declarativeNetRequestWithHostAccess",
+        "proxy"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "Rez Download Manager",
+        "default_icon": {
+            "16": "icons/icon-16.png",
+            "32": "icons/icon-32.png"
+        }
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "video.js"
+            ],
+            "all_frames": true,
+            "match_about_blank": true,
+            "run_at": "document_start"
+        },
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "page.js"
+            ],
+            "all_frames": true,
+            "run_at": "document_start"
+        }
+    ],
+    "icons": {
+        "16": "icons/icon-16.png",
+        "32": "icons/icon-32.png",
+        "48": "icons/icon-48.png",
+        "128": "icons/icon-128.png"
+    }
+}
